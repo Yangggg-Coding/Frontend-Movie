@@ -12,11 +12,4 @@ routes so links and page refreshes work on GitHub Pages.
 
 ## Local development
 
-Copy `.env.example` to `.env.local` and set `VITE_TMDB_API_KEY` to your TMDB
-API key. Then run `npm install`, `npm run dev`, `npm test`, and `npm run build`
-from this directory.
-
-For GitHub Pages deployments, add a repository Actions secret named
-`VITE_TMDB_API_KEY`. Vite embeds client-side variables in the built app, so the
-key is public; restrict it in TMDB settings and do not reuse a private server
-key.
+Run `npm install`, `npm run dev`, and `npm run build` from this directory.

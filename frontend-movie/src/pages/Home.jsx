@@ -2,16 +2,6 @@ import MovieCard from "../components/MovieCards";
 import { useEffect, useState } from "react";
 import { getPopularMovies, SearchMovies } from "../assets/services/api";
 
-const getRequestErrorMessage = (error, fallback) => {
-  if (
-    error instanceof Error &&
-    error.message === "Missing VITE_TMDB_API_KEY environment variable"
-  ) {
-    return "Movie data is not configured. Set VITE_TMDB_API_KEY in .env.local and restart the dev server.";
-  }
-  return fallback;
-};
-
 export default function Home() {
   const [searchQuery, setSearchQuery] = useState("");
   const [movies, setMovies] = useState([]);
@@ -24,10 +14,8 @@ export default function Home() {
         const popularMovies = await getPopularMovies();
         setMovies(popularMovies);
       } catch (err) {
-        console.error(err);
-        setError(
-          getRequestErrorMessage(err, "Failed to load movies. Please try again."),
-        );
+        console.log(err);
+        setError("Failed to load movies...");
       } finally {
         setLoading(false);
       }
@@ -40,25 +28,23 @@ export default function Home() {
     movie.title.toLocaleLowerCase().startsWith(searchQuery.toLocaleLowerCase()),
   );
 
-  const handleSearch = async (event) => {
-    event.preventDefault();
+  const handleSearch = async (h) => {
+    h.preventDefault();
     if (!searchQuery.trim()) return;
     if (loading) return;
     setLoading(true);
-    setError(null);
-
+    
     try {
       const searchResult = await SearchMovies(searchQuery);
       setMovies(searchResult);
-      setSearchQuery("");
+      setError(null);
     } catch (err) {
-      console.error(err);
-      setError(
-        getRequestErrorMessage(err, "Failed to search movies. Please try again."),
-      );
+      console.log(err);
+      setError("Failed to search movies...");
     } finally {
       setLoading(false);
     }
+    setSearchQuery("");
   };
 
   return (
@@ -81,16 +67,12 @@ export default function Home() {
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
           />
-          <button
-            type="submit"
-            className="search-button"
-            disabled={loading || !searchQuery.trim()}
-          >
-            {loading ? "Loading..." : "Search"}
+          <button type="submit" className="search-button">
+            Search
           </button>
         </form>
 
-        <section aria-labelledby="movie-list-title" aria-busy={loading}>
+        <section aria-labelledby="movie-list-title">
           <div className="section-heading">
             <h2 id="movie-list-title">Movies</h2>
             <span className="result-count">
@@ -99,21 +81,15 @@ export default function Home() {
             </span>
           </div>
 
-          {error && (
-            <div className="error-message" role="alert">
-              {error}
-            </div>
-          )}
+          {error && <div className="error-message">{error}</div>}
 
-          {loading ? (
-            <p role="status">Loading movies...</p>
-          ) : filteredMovies.length > 0 ? (
+          {filteredMovies.length > 0 ? (
             <div className="movie-grid">
               {filteredMovies.map((movie) => (
                 <MovieCard movie={movie} key={movie.id} />
               ))}
             </div>
-          ) : error ? null : (
+          ) : (
             <div className="empty-state">
               <span className="empty-state-icon" aria-hidden="true">
                 ⌕
