@@ -25,7 +25,7 @@ describe("movie API", () => {
     expect(requestUrl.searchParams.get("api_key")).toBe("test-api-key");
   });
 
-  it("searches movies with an encoded query on TMDB's movie endpoint", async () => {
+  it("searches movies with a trimmed query using TMDB's movie endpoint", async () => {
     fetch.mockResolvedValue({
       ok: true,
       json: async () => ({ results: [] }),
@@ -42,6 +42,7 @@ describe("movie API", () => {
   it("reports TMDB API errors to the caller", async () => {
     fetch.mockResolvedValue({
       ok: false,
+      status: 401,
       json: async () => ({ status_message: "Invalid API key" }),
     });
     const { getPopularMovies } = await import("./api.js");

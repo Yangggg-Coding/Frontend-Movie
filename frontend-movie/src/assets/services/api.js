@@ -1,5 +1,5 @@
 const BASE_URL = "https://api.themoviedb.org/3";
-const API_KEY ="469b726ff5679a28815cc0adafe22b79";
+const API_KEY = import.meta.env.VITE_TMDB_API_KEY?.trim();
 
 async function fetchMovies(path, params = {}) {
   if (!API_KEY) {
@@ -11,7 +11,9 @@ async function fetchMovies(path, params = {}) {
   const data = await response.json();
 
   if (!response.ok) {
-    throw new Error(data.status_message || "TMDB request failed.");
+    throw new Error(
+      data.status_message || `TMDB request failed (${response.status}).`,
+    );
   }
 
   if (!Array.isArray(data.results)) {

@@ -5,11 +5,11 @@ export default function MovieCard({ movie }) {
     useMovieContext();
   const favorites = isFavorites(movie.id);
 
-  function onFavoriteClick() {
+  function onFavoriteClick(e) {
+    e.preventDefault();
     if (favorites) removeFromFavorites(movie.id);
     else addToFavorites(movie);
   }
-
   return (
     <div className="movie-card">
       <div className="movie-poster">

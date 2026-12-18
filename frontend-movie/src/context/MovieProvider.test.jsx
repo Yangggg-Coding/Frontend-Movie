@@ -24,7 +24,10 @@ describe("MovieProvider", () => {
     window.localStorage.clear();
   });
 
-  afterEach(cleanup);
+  afterEach(() => {
+    cleanup();
+    vi.restoreAllMocks();
+  });
 
   it("persists favorites and does not add the same movie twice", () => {
     render(
@@ -47,7 +50,7 @@ describe("MovieProvider", () => {
 
   it("recovers from invalid stored favorites", () => {
     window.localStorage.setItem("favorites", "{invalid");
-    const consoleError = vi.spyOn(console, "error").mockImplementation(() => {});
+    vi.spyOn(console, "error").mockImplementation(() => {});
 
     render(
       <MovieProvider>
@@ -56,7 +59,6 @@ describe("MovieProvider", () => {
     );
 
     expect(screen.getByText("Favorites: 0")).toBeTruthy();
-    expect(consoleError).toHaveBeenCalled();
-    consoleError.mockRestore();
+    expect(console.error).toHaveBeenCalled();
   });
 });

@@ -12,12 +12,15 @@ routes so links and page refreshes work on GitHub Pages.
 
 ## Local development
 
-Create a `.env` file in this directory with `VITE_TMDB_API_KEY=your_tmdb_api_key`
-using your TMDB API key. Then run `npm install`, `npm run dev`, and
-`npm run build`.
+Create a `.env` file in this directory with `VITE_TMDB_API_KEY=your_tmdb_api_key`.
+Then run `npm install`, `npm run dev`, and `npm run build`.
 
-For GitHub Pages, add a repository Actions secret named `TMDB_API_KEY` to load
-movie data. Without it, the site still deploys, but the app will show an API
-configuration error instead of movies. Because this is a browser app, the key
-is included in the published JavaScript; use a restricted key if available and
-rotate any key that was committed to source control.
+For GitHub Pages, add a repository Actions secret named `TMDB_API_KEY`. The
+deployment workflow checks the key, runs lint and tests, then builds and deploys
+the app. In repository settings, set **Pages → Build and deployment → Source**
+to **GitHub Actions**.
+
+Vite embeds this key in the browser bundle because the app is a static frontend.
+Treat it as public, restrict it through TMDB if possible, and rotate any key
+that has been committed to source control. Keeping it in an Actions secret
+prevents committing it again but does not make the published key private.

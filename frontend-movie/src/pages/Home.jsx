@@ -25,16 +25,15 @@ export default function Home() {
 
   const handleSearch = async (event) => {
     event.preventDefault();
+    const query = searchQuery.trim();
+    if (!query) return;
     if (loading) return;
+
     setLoading(true);
     setError(null);
 
     try {
-      const query = searchQuery.trim();
-      const results = query
-        ? await searchMovies(query)
-        : await getPopularMovies();
-      setMovies(results);
+      setMovies(await searchMovies(query));
     } catch (searchError) {
       setError(searchError.message || "Failed to search movies.");
     } finally {
@@ -97,7 +96,7 @@ export default function Home() {
               <h2>{error ? "Movies are unavailable" : "No movies found"}</h2>
               <p>
                 {error
-                  ? "Please check your connection and API configuration, then try again."
+                  ? "Check your connection and TMDB API configuration, then try again."
                   : "Try another title and we’ll see if it’s in the collection."}
               </p>
             </div>

@@ -16,11 +16,12 @@ describe("MovieCard", () => {
 
     expect(screen.getByText("Release date unknown")).toBeTruthy();
 
-    fireEvent.click(screen.getByRole("button", { name: "Add Undated Movie to favorites" }));
-    expect(
-      screen.getByRole("button", {
-        name: "Remove Undated Movie from favorites",
-      }).getAttribute("aria-pressed"),
-    ).toBe("true");
+    fireEvent.click(
+      screen.getByRole("button", { name: "Add Undated Movie to favorites" }),
+    );
+    const removeButton = screen.getByRole("button", {
+      name: "Remove Undated Movie from favorites",
+    });
+    expect(removeButton.getAttribute("aria-pressed")).toBe("true");
   });
 });
