@@ -33,9 +33,20 @@ jobs:
         run: npm ci
         working-directory: frontend-movie
 
+      - name: Validate TMDB API key
+        env:
+          VITE_TMDB_API_KEY: ${{ secrets.VITE_TMDB_API_KEY }}
+        run: |
+          if [ -z "$VITE_TMDB_API_KEY" ]; then
+            echo "::error::Set the VITE_TMDB_API_KEY repository secret."
+            exit 1
+          fi
+
       - name: Build
         run: npm run build
         working-directory: frontend-movie
+        env:
+          VITE_TMDB_API_KEY: ${{ secrets.VITE_TMDB_API_KEY }}
 
       - name: Configure Pages
         uses: actions/configure-pages@v5

@@ -1,9 +1,16 @@
-const API_KEY = "469b726ff5679a28815cc0adafe22b79";
 const BASE_URL = "https://api.themoviedb.org/3";
+
+const getApiKey = () => {
+  const apiKey = import.meta.env.VITE_TMDB_API_KEY;
+  if (!apiKey) {
+    throw new Error("Missing VITE_TMDB_API_KEY environment variable");
+  }
+  return apiKey;
+};
 
 const fetchMovies = async (path, params = {}) => {
   const searchParams = new URLSearchParams({
-    api_key: API_KEY,
+    api_key: getApiKey(),
     ...params,
   });
   const response = await fetch(`${BASE_URL}${path}?${searchParams}`);
