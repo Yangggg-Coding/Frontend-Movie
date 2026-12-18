@@ -1,7 +1,6 @@
-import { createContext, useState, useContext, useEffect } from "react";
+import { useState, useEffect } from "react";
+import MovieContext from "./MovieContext";
 
-const MovieContext = createContext();
-export const useMovieContext = () => useContext(MovieContext);
 export const MovieProvider = ({ children }) => {
   const [favorites, setFavorites] = useState(() => {
     const saved = localStorage.getItem("favorites");

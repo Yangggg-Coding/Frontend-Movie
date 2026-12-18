@@ -1,4 +1,4 @@
-import { useMovieContext } from "../context/MovieContext";
+import { useMovieContext } from "../context/useMovieContext";
 export default function MovieCard({ movie }) {
   const { isFavorites, addToFavorites, removeFromFavorites } =
     useMovieContext();
