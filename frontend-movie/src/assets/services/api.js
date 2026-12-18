@@ -1,5 +1,5 @@
 const BASE_URL = "https://api.themoviedb.org/3";
-const API_KEY = import.meta.env.VITE_TMDB_API_KEY;
+const API_KEY ="469b726ff5679a28815cc0adafe22b79";
 
 async function fetchMovies(path, params = {}) {
   if (!API_KEY) {
