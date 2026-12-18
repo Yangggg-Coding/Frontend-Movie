@@ -33,9 +33,28 @@ jobs:
         run: npm ci
         working-directory: frontend-movie
 
+      - name: Lint
+        run: npm run lint
+        working-directory: frontend-movie
+
+      - name: Test
+        run: npm test
+        working-directory: frontend-movie
+
+      - name: Verify TMDB API key
+        env:
+          VITE_TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
+        run: |
+          if [ -z "$VITE_TMDB_API_KEY" ]; then
+            echo "::error::Add the TMDB_API_KEY repository secret before deploying."
+            exit 1
+          fi
+
       - name: Build
         run: npm run build
         working-directory: frontend-movie
+        env:
+          VITE_TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
 
       - name: Configure Pages
         uses: actions/configure-pages@v5

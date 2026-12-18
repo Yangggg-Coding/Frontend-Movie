@@ -1,17 +1,27 @@
-const API_KEY = "469b726ff5679a28815cc0adafe22b79";
 const BASE_URL = "https://api.themoviedb.org/3";
+const API_KEY = import.meta.env.VITE_TMDB_API_KEY;
 
-export const getPopularMovies = async () => {
-  const response = await fetch(`${BASE_URL}/movie/popular?api_key=${API_KEY}`);
-  const data = await response.json();
-  return data.results;
-};
+async function fetchMovies(path, params = {}) {
+  if (!API_KEY) {
+    throw new Error("TMDB API key is missing. Configure VITE_TMDB_API_KEY.");
+  }
 
-export const SearchMovies = async (query) => {
-  const response = await fetch(
-    `${BASE_URL}/search/popular?api_key=${API_KEY}&query=${encodeURIComponent(query)}`,
-  );
-  
+  const searchParams = new URLSearchParams({ api_key: API_KEY, ...params });
+  const response = await fetch(`${BASE_URL}${path}?${searchParams}`);
   const data = await response.json();
+
+  if (!response.ok) {
+    throw new Error(data.status_message || "TMDB request failed.");
+  }
+
+  if (!Array.isArray(data.results)) {
+    throw new Error("TMDB returned an invalid movie list.");
+  }
+
   return data.results;
-};
+}
+
+export const getPopularMovies = () => fetchMovies("/movie/popular");
+
+export const searchMovies = (query) =>
+  fetchMovies("/search/movie", { query: query.trim() });
