@@ -16,8 +16,8 @@ Create a `.env` file in this directory with `VITE_TMDB_API_KEY=your_tmdb_api_key
 using your TMDB API key. Then run `npm install`, `npm run dev`, and
 `npm run build`.
 
-For GitHub Pages, add a repository Actions secret named `TMDB_API_KEY` before
-deploying. The workflow runs lint and requires this secret before building.
-Because this is a browser app, the key is included in the published JavaScript;
-use a restricted key if available and rotate any key that was committed to
-source control.
+For GitHub Pages, add a repository Actions secret named `TMDB_API_KEY` to load
+movie data. Without it, the site still deploys, but the app will show an API
+configuration error instead of movies. Because this is a browser app, the key
+is included in the published JavaScript; use a restricted key if available and
+rotate any key that was committed to source control.
