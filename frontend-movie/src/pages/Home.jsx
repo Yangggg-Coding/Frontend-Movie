@@ -2,6 +2,16 @@ import MovieCard from "../components/MovieCards";
 import { useEffect, useState } from "react";
 import { getPopularMovies, SearchMovies } from "../assets/services/api";
 
+const getRequestErrorMessage = (error, fallback) => {
+  if (
+    error instanceof Error &&
+    error.message === "Missing VITE_TMDB_API_KEY environment variable"
+  ) {
+    return "Movie data is not configured for this site. Please contact the site owner.";
+  }
+  return fallback;
+};
+
 export default function Home() {
   const [searchQuery, setSearchQuery] = useState("");
   const [movies, setMovies] = useState([]);
@@ -15,7 +25,7 @@ export default function Home() {
         setMovies(popularMovies);
       } catch (err) {
         console.error(err);
-        setError("Failed to load movies...");
+        setError(getRequestErrorMessage(err, "Failed to load movies..."));
       } finally {
         setLoading(false);
       }
@@ -42,7 +52,7 @@ export default function Home() {
       setMovies(searchResult);
     } catch (err) {
       console.error(err);
-      setError("Failed to search movies...");
+      setError(getRequestErrorMessage(err, "Failed to search movies..."));
     } finally {
       setLoading(false);
     }
