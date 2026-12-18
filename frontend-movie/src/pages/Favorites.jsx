@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { useMovieContext } from "../context/useMovieContext";
+import { useMovieContext } from "../context/MovieContext";
 import MovieCard from "../components/MovieCards";
 export default function Favorites() {
   const { favorites } = useMovieContext();
