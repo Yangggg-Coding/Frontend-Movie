@@ -18,6 +18,17 @@ const fetchMovies = async (path, params = {}) => {
     throw new Error(`TMDB request failed with status ${response.status}`);
   }
   const data = await response.json();
+  if (
+    !Array.isArray(data.results) ||
+    data.results.some(
+      (movie) =>
+        !movie ||
+        (typeof movie.id !== "number" && typeof movie.id !== "string") ||
+        typeof movie.title !== "string",
+    )
+  ) {
+    throw new Error("TMDB returned an invalid movie list");
+  }
   return data.results;
 };
 
