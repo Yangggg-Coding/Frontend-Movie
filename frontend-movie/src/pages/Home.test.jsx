@@ -33,13 +33,23 @@ describe("Home", () => {
       </MovieProvider>,
     );
 
-    expect(await screen.findByText("Popular Movie")).toBeTruthy();
+    expect(
+      await screen.findByRole("heading", {
+        level: 3,
+        name: "Popular Movie",
+      }),
+    ).toBeTruthy();
     fireEvent.change(screen.getByRole("textbox"), {
       target: { value: "Search Result" },
     });
     fireEvent.click(screen.getByRole("button", { name: "Search" }));
 
-    expect(await screen.findByText("Search Result")).toBeTruthy();
+    expect(
+      await screen.findByRole("heading", {
+        level: 3,
+        name: "Search Result",
+      }),
+    ).toBeTruthy();
     expect(searchMovies).toHaveBeenCalledWith("Search Result");
   });
 
